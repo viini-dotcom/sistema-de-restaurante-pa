@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <cliente_pedido.h>
 
 #define result(type) \
 	typedef struct { \
@@ -47,4 +48,21 @@ typedef struct {
 } csv;
 
 
-void salvarClientes(struct cliente c[]) {
+
+void salvarClientes(const char * caminhoArquivo, struct cliente clientes[]) {
+	FILE * clientes = fopen(caminhoArquivo);
+
+	size_t totalClientes, write_clientes;
+	totalClientes = sizeof(cliente);
+	writeClientes = fwrite(clientes, sizeof* clientes, totalClientes, clientes);
+	printf("\n %zu clientes do total de %zu foram escritos no arquivo %s \n", writeClientes, totalClientes, caminhoArquivo);
+	fclose(clientes);
+}
+
+
+struct cliente[] lerClientes(const char * caminhoArquivo) {
+	struct cliente clientes;
+	FILE * clientes = fopen(caminhoArquivo);
+	size_t totalClientes;
+
+}

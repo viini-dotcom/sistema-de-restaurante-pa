@@ -39,6 +39,6 @@ struct cliente
 
     void ordenar_pedido_por_preço(struct pedido *p, struct pedido *P, int *A);
 
-    void buscar_cliente_por_nome(struct cliete *c, char *busca);
+    void buscar_cliente_por_nome(struct cliente *c, char *busca);
 
 #endif

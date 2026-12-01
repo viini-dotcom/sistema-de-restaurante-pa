@@ -182,7 +182,7 @@ void remover_cliente(struct cliente *c, int *A)
             scanf("%d", &p[d].c.telefone);
             getchar();
 
-            aux2=(struct cliente *) realloc(c, (k+1)*sizeof(struct cliente));
+            aux2 = (struct cliente *) realloc(c, (k+1)*sizeof(struct cliente));
                 
             if(aux!=NULL)
             {
