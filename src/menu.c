@@ -118,7 +118,7 @@ void telaMovimentarEstoque() {
 int main() {
     int opcao;
     estoque_iniciar(NULL);
-    receita_iniciar(NULL, 0);
+    receita_iniciar(NULL);
     struct cliente *lista_clientes = NULL;
     struct pedido *lista_pedidos = NULL;
 
