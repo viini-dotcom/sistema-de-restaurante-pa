@@ -1,8 +1,10 @@
-#include <stdio.h>
+ #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <receita.h>
 
 int d=0, k=0;
+
 
 
 struct cliente
@@ -228,7 +230,7 @@ void remover_cliente(struct cliente *c, int *A)
 
             for(int j=0; j<*e; j++)
              {
-                if(p[d].receita[i]==R[j].PRECO)
+                if(p[d].receita[i]==R[j].codigo)
                 {
                     l=1;
                 }
@@ -244,7 +246,7 @@ void remover_cliente(struct cliente *c, int *A)
 
             for(int j=0; j<*e; j++)
              {
-                if(p[d].receita==R[j].PRECO)
+                if(p[d].receita[i]==R[j].codigo)
                 {
                     l=1;
                 }
@@ -271,9 +273,9 @@ void remover_cliente(struct cliente *c, int *A)
 
             for(int j=0; j<*e; j++)
             {
-                if(p[d].receita==R[j].RECEITA_PRECO)
+                if(p[d].receita[i]==R[j].codigo)
                 {
-                    p[d].valor=p[d].valor+(p[d].quantidade*R[j].RECEITA.PRECO);
+                    p[d].valor=p[d].valor+(p[d].quantidade*R[j].preco);
 
                     break;
                 }
