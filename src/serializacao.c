@@ -42,27 +42,33 @@ void parse(char* csvText, void (*cb)(char) ) {
 	printf("End of parse.\n");
 }
 
+void salvar(const char * caminhoArquivo, void * vetor) {
+	FILE * arquivo = fopen(caminhoArquivo, "wb");
+	size_t total, write;
+	total = sizeof(vetor);
+	write = fwrite(vetor, sizeof* vetor, total, arquivo);
 
-typedef struct {
-	void * value;
-} csv;
-
-
+	printf("\n %zu  do total de %zu foram escritos no arquivo %s \n", write, total, caminhoArquivo);
+	fclose(arquivo);
+}
 
 void salvarClientes(const char * caminhoArquivo, struct cliente clientes[]) {
-	FILE * clientes = fopen(caminhoArquivo);
-
-	size_t totalClientes, write_clientes;
-	totalClientes = sizeof(cliente);
-	writeClientes = fwrite(clientes, sizeof* clientes, totalClientes, clientes);
-	printf("\n %zu clientes do total de %zu foram escritos no arquivo %s \n", writeClientes, totalClientes, caminhoArquivo);
-	fclose(clientes);
+	salvar("clientes.bin", (void *) clientes);
+}
+void salvarPedido(const char * caminhoArquivo, struct pedido pedidos[]) {
+	salvar("pedidos.bin", (void *) pedidos);
 }
 
+void * ler(const char * caminhoArquivo, size_t bytesTamanho, size_t read, size_t total) {
+	FILE * arquivo = fopen(caminhoArquivo, "rb");
+	size_t read;
+	void * vetor;
 
-struct cliente[] lerClientes(const char * caminhoArquivo) {
-	struct cliente clientes;
-	FILE * clientes = fopen(caminhoArquivo);
-	size_t totalClientes;
-
+	read = fread(vetor, bytesTamanho, read, total, arquivo);
+	fclose("\n %zu do total de %zu foram lidos do arquivo %s \n", read, total, caminhoArquivo);
 }
+
+void lerClientes(const char & caminhoArquivo, void * type, size_t read, size_t total);
+void lerPedidos(const char & caminhoArquivo, void * type, size_t read, size_t total);
+
+

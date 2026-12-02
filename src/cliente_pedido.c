@@ -275,7 +275,10 @@ void remover_cliente(struct cliente *c, int *A)
             {
                 if(p[d].receita[i]==R[j].codigo)
                 {
-                    p[d].valor=p[d].valor+(p[d].quantidade*R[j].preco);
+		    struct pedido pedidoValor = p[d];
+		    int* qtdPoint = pedidoValor.quantidade;
+		    int qtd = (* qtdPoint);
+                    p[d].valor += ( qtd * R[j].preco);
 
                     break;
                 }
