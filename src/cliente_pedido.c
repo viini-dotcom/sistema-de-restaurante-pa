@@ -219,7 +219,7 @@ void remover_cliente(struct cliente *c, int *A)
 
             ingredient_t lista[512];
 
-            int b=receitas_ingrediente_contar(lista, p[d].receita, p[d].quantidade, quant_r);
+            int b=receitas_ingrediente_contar(lista, unsigned p[d].receita, unsigned p[d].quantidade, quant_r);
 
             for(int i=0; i<b; i++)
             {
