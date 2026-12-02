@@ -31,13 +31,13 @@ struct cliente
 
     void buscar_pedido_por_nome_do_cliente(struct pedido *p, char *busca, char *data);
 
-    void ordenar_cliente_por_codigo(struct pedido *c, struct pedido *C, int *A);
+    void ordenar_cliente_por_codigo(struct pedido *c, struct pedido *C);
 
-    void ordenar_pedido_por_codigo(struct pedido *p, struct pedido *P, int *A);
+    void ordenar_pedido_por_codigo(struct pedido *p, struct pedido *P);
 
-    void ordenar_cliente_por_nome(struct pedido *c, struct pedido *C, int *A);
+    void ordenar_cliente_por_nome(struct pedido *c, struct pedido *C);
 
-    void ordenar_pedido_por_preço(struct pedido *p, struct pedido *P, int *A);
+    void ordenar_pedido_por_preço(struct pedido *p, struct pedido *P);
 
     void buscar_cliente_por_nome(struct cliente *c, char *busca);
 
