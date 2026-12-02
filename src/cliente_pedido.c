@@ -5,8 +5,6 @@
 
 int d=0, k=0;
 
-
-
 struct cliente
     {
         int codigo;
@@ -53,6 +51,8 @@ void remover_cliente(struct cliente *c, int *A)
     void adicionar_pedido(struct pedido *p, struct cliente *c, receita_t *R, int *e)
     {
         struct pedido *aux, *aux2;
+        int n=0, m=1, l=0, quant_r;
+        float retorno;
 
         aux=(struct pedido *) realloc(p, (d+1)*sizeof(struct pedido));
         if(aux!=NULL)
@@ -66,8 +66,99 @@ void remover_cliente(struct cliente *c, int *A)
             system("pause");
         }
 
-        int n=0, m=1, l=0, quant_r;
-        float retorno;
+        printf("digite a quantidade de receitas solicitadas: ");
+        scanf("%d", &quant_r);
+        
+
+        p[d].receita=(int *) malloc(quant_r*sizeof(int));
+        p[d].quantidade=(int *) malloc(quant_r*sizeof(int));
+        
+        if(p[d].receita==NULL || p[d].quantidade==NULL)
+        {
+            printf("ERRO: ESTOURO DE MEMÓRIA");
+            system("pause");
+        }
+
+        l=0;
+
+        for(int a=0; a<quant_r; a++)
+        {
+            printf("digite o código da receita solicitada: ");
+            scanf("%f", &retorno);
+            p[d].receita[a]=retorno;
+
+            for(int j=0; j<*e; j++)
+             {
+                if(p[d].receita[a]==R[j].codigo)
+                {
+                    l=1;
+                }
+            }
+
+            while(p[d].receita[a]-retorno!=0 || p[d].receita[a]<0 || l!=1)
+        {
+            printf("o valor digitado não é inteiro ou é negativo ou a receita solicitada não existe, tente novamente\n");
+
+            printf("digite o código da receita solicitada: ");
+            scanf("%f", &retorno);
+            p[d].receita[a]=retorno;
+
+            for(int j=0; j<*e; j++)
+             {
+                if(p[d].receita[a]==R[j].codigo)
+                {
+                    l=1;
+                }
+            }
+
+        }
+
+            getchar();
+
+            printf("digite a quantidade: ");
+            scanf("%f", &retorno);
+            p[d].quantidade[a]=retorno;
+
+            while(p[d].quantidade[a]-retorno!=0 || p[d].quantidade[a]<0)
+        {
+            printf("o valor digitado não é inteiro ou é negativo, tente novamente\n");
+
+            printf("digite o código do pedido: ");
+            scanf("%d", &p[d].quantidade[a]);
+
+        }
+
+        receitas_ingrediente_contar(p[d].receita[a], p[d].quantidade[a]);
+
+
+
+            getchar();
+
+            for(int j=0; j<*e; j++)
+            {
+                if(p[d].receita[i]==R[j].codigo)
+                {
+                    p[d].valor=p[d].valor+(p[d].quantidade[a] * R[j].preco);
+
+                    break;
+                }
+            }
+
+            receitas_ingrediente_contar(lista, codigos, quantidade, quant_r);
+
+            if(!=ingrediente_checar_quantidade(lista[i].codigo, lista[i].quantidade))
+            {
+                printf("ingrediente insuficiente");
+
+                (struct pedido *) realloc(p, (d)*sizeof(struct pedido));
+
+                return;
+            }
+
+            a=a+1;
+        
+        }
+
         p[d].valor=0;
 
         printf("digite o código do pedido: ");
@@ -182,9 +273,9 @@ void remover_cliente(struct cliente *c, int *A)
             scanf("%d", &p[d].c.telefone);
             getchar();
 
-            aux2 = (struct cliente *) realloc(c, (k+1)*sizeof(struct cliente));
+            aux2=(struct cliente *) realloc(c, (k+1)*sizeof(struct cliente));
                 
-            if(aux!=NULL)
+            if(aux2!=NULL)
             {
                 c=aux2;
 
@@ -198,7 +289,7 @@ void remover_cliente(struct cliente *c, int *A)
 
             }
                 
-            if("aux2!=NULL")
+            if("aux2==NULL")
             {
                 printf("ERRO: ESTOURO DE MEMÓRIA");
                 system("pause");
@@ -207,6 +298,7 @@ void remover_cliente(struct cliente *c, int *A)
             k=k+1;
         }
 
+<<<<<<< HEAD
         printf("digite a quantidade de receitas solicitadas: ");
         scanf("%d", &quant_r);
         
@@ -288,6 +380,8 @@ void remover_cliente(struct cliente *c, int *A)
         
         }
 
+=======
+>>>>>>> refs/remotes/origin/main
         printf("digite o status do pedido");
         fgets(p[d].status, sizeof(p[d].status), stdin);
 
@@ -418,7 +512,7 @@ void remover_cliente(struct cliente *c, int *A)
         }
     }
 
-    void ordenar_cliente_por_codigo(struct cliente *c, struct cliente *C, int *A)
+    void ordenar_cliente_por_codigo(struct cliente *c, struct cliente *C)
     {
         for(int i=0; i<k-1; i++)
         {
@@ -435,7 +529,7 @@ void remover_cliente(struct cliente *c, int *A)
 
     }
 
-    void ordenar_pedido_por_codigo(struct pedido *p, struct pedido *P, int *A)
+    void ordenar_pedido_por_codigo(struct pedido *p, struct pedido *P)
     {
         for(int i=0; i<d-1; i++)
         {
@@ -452,7 +546,7 @@ void remover_cliente(struct cliente *c, int *A)
 
     }
 
-    void ordenar_cliente_por_nome(struct cliente *c, struct cliente *C, int *A)
+    void ordenar_cliente_por_nome(struct cliente *c, struct cliente *C)
     {
         for(int i=0; i<k-1; i++)
         {
@@ -469,7 +563,7 @@ void remover_cliente(struct cliente *c, int *A)
 
     }
 
-    void ordenar_pedido_por_preço(struct pedido *p, struct pedido *P, int *A)
+    void ordenar_pedido_por_preço(struct pedido *p, struct pedido *P)
     {
         for(int i=0; i<d-1; i++)
         {
