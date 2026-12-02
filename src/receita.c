@@ -489,24 +489,24 @@ int
 receita_listar(receita_t *restrict destino,const unsigned tamanho, int tipo, int ordem) 
 {
 	receita_iniciado_checar();
-
+	
 	for(int i = 0; i < diff; i++) destino[i] = receitas[i].receita;
 
 	switch(tipo) {
 		case NOME:
-			ordernar_receitas_nome(destino,  tamanho, ordem);
+			ordernar_receitas_nome(destino,  diff, ordem);
 			break;
 		case CODIGO:
-			ordernar_receitas_codigo(destino, tamanho, ordem);
+			ordernar_receitas_codigo(destino, diff, ordem);
 			break;
 		case PRECO:
-			ordernar_receitas_preco(destino, tamanho, ordem);
+			ordernar_receitas_preco(destino, diff, ordem);
 			break;
 
 		default: return TIPO_INVALIDO;
 	}
 
-	return SUCESSO;
+	return diff;
 }
 
 int 
