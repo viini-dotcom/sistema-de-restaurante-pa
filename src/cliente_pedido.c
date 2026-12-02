@@ -28,36 +28,28 @@ struct cliente
 
 void adicionar_cliente(struct cliente *c, struct pedido *p)
     {
-        float retorno2;
-	   int sucess = 0;
+        int retorno2;
 	   void * aux2;
-
-        printf("digite o código do cliente: ");
-            scanf("%f", &retorno2);
-            p[d].c.codigo=retorno2;
-
-
             do
             {
                 printf("digite o código do pedido: ");
-                scanf("%f", &retorno2);
-                p[d].c.codigo=retorno2;
+                scanf("%i", &retorno2);
+                p[d].c.codigo = retorno2;
+
+			 if(retorno2 < 0) {
+				printf("o valor digitado não é inteiro ou é negativo ou o código está repetido, tente novamente\n");
+				continue;
+			 }
 
                 for(int i=0; i<d; i++)
                 {
-                    sucess=0;
                     
                     if(p[d].c.codigo==p[i].c.codigo)
-                    {
-                        sucess=1;
-
                         break;
-                    }
                 }
 
- 			printf("o valor digitado não é inteiro ou é negativo ou o código está repetido, tente novamente\n");
-            }
-            while(p[d].c.codigo!=0 || p[d].c.codigo<0 || sucess==1);
+			 printf("Codigo invalido digite novamente\n");
+ 		} while(p[d].c.codigo!=0 || p[d].c.codigo<0);
 
             getchar();
             
