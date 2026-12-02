@@ -21,6 +21,8 @@ struct pedido
      float valor;
      char status[13];
 };
+
+void adicionar_cliente(struct cliente *c, struct pedido *p);
 void remover_cliente(struct cliente *c, int *A);
 void adicionar_pedido(struct pedido *p, struct cliente *c, receita_t *R, int *e);
     
