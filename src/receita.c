@@ -578,3 +578,33 @@ receita_disponiveis(receita_t * restrict dest)
 
 	return idx;
 }
+
+int 
+receitas_ingrediente_contar(ingrediente_t * restrict dest, unsigned * codigos, unsigned qnt)
+{
+    int dest_idx = 0;
+    block_t * b = NULL;
+    
+    for(int i = 0; i < qnt; i++) {
+        if((b = encontrar(codigos[i])) == NULL) return RECEITA_INVALIDA;
+
+        for(int j = 0; j < b->receita.ing_num; j++) {
+            for(int k = 0; k < dest_idx; k++) {
+                if(dest[k].codigo != b->receita.ing[j].codigo) continue;
+
+                dest[k].quantidade += b->receita.ing[j].quantidade;
+                goto next;
+            }
+
+            dest[dest_idx] = *ingrediente_checar(b->receita.ing[j].codigo);
+            dest[dest_idx++].quantidade = b->receita.ing[i].quantidade;
+            
+
+
+next:       continue;
+        }
+
+    }
+
+    return dest_idx;
+}

@@ -64,6 +64,7 @@ int receita_ingrediente_listar(ingrediente_t * dest, const unsigned receita_codi
 int receita_ingrediente_disponivel(const unsigned int receita_codigo, const unsigned quantidade);
 int receita_fazer(const unsigned int receita_codigo, const unsigned quantidade);
 int receita_disponiveis(receita_t * restrict dest);
+int receitas_ingrediente_contar(ingrediente_t * restrict dest, unsigned  *codigos, unsigned quantidade);
 
 
 #endif
