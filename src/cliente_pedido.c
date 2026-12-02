@@ -209,7 +209,7 @@ void remover_cliente(struct cliente *c, int *A)
 
             for(int j=0; j<*e; j++)
             {
-                if(p[d].receita[i]==R[j].codigo)
+                if(p[d].receita[a]==R[j].codigo)
                 {
                     p[d].valor=p[d].valor+(p[d].quantidade[a] * R[j].preco);
 
@@ -304,7 +304,7 @@ void remover_cliente(struct cliente *c, int *A)
 
         if(n==0)
         {
-            adcionar_cliente;
+            adcionar_cliente(c, p);
         }
 
         printf("digite o status do pedido");
