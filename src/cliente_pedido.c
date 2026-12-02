@@ -26,46 +26,38 @@ struct cliente
         char status[13];
     };
 
-    adicionar_cliente(struct cliente *c, struct pedido *p)
+void adicionar_cliente(struct cliente *c, struct pedido *p)
     {
         float retorno2;
+	   int sucess = 0;
+	   void * aux2;
 
         printf("digite o código do cliente: ");
             scanf("%f", &retorno2);
             p[d].c.codigo=retorno2;
 
-            for(int i=0; i<d; i++)
-            {
-                l=0;
-                
-                if(p[d].c.codigo==p[i].c.codigo)
-                {
-                    l=1;
 
-                    break;
-                }
-            }
-
-            while(p[d].c.codigo-retorno!=0 || p[d].c.codigo<0 || l==1)
+            do
             {
-                printf("o valor digitado não é inteiro ou é negativo ou o código está repetido, tente novamente\n");
-                
                 printf("digite o código do pedido: ");
                 scanf("%f", &retorno2);
                 p[d].c.codigo=retorno2;
 
                 for(int i=0; i<d; i++)
                 {
-                    l=0;
+                    sucess=0;
                     
                     if(p[d].c.codigo==p[i].c.codigo)
                     {
-                        l=1;
+                        sucess=1;
 
                         break;
                     }
                 }
+
+ 			printf("o valor digitado não é inteiro ou é negativo ou o código está repetido, tente novamente\n");
             }
+            while(p[d].c.codigo!=0 || p[d].c.codigo<0 || sucess==1);
 
             getchar();
             
@@ -217,9 +209,9 @@ void remover_cliente(struct cliente *c, int *A)
                 }
             }
 
-            ingredient_t lista[512];
+            ingrediente_t lista[512];
 
-            int b=receitas_ingrediente_contar(lista, unsigned p[d].receita, unsigned p[d].quantidade, quant_r);
+            int b=receitas_ingrediente_contar(lista, p[d].receita, p[d].quantidade, quant_r);
 
             for(int i=0; i<b; i++)
             {
@@ -304,7 +296,7 @@ void remover_cliente(struct cliente *c, int *A)
 
         if(n==0)
         {
-            adcionar_cliente(c, p);
+            adicionar_cliente(c, p);
         }
 
         printf("digite o status do pedido");
