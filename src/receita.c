@@ -580,7 +580,7 @@ receita_disponiveis(receita_t * restrict dest)
 }
 
 int 
-receitas_ingrediente_contar(ingrediente_t * restrict dest, unsigned * codigos, unsigned qnt)
+receitas_ingrediente_contar(ingrediente_t * restrict dest, unsigned * restrict codigos,unsigned * restrict rec_quantidade, unsigned qnt)
 {
     int dest_idx = 0;
     block_t * b = NULL;
@@ -592,12 +592,12 @@ receitas_ingrediente_contar(ingrediente_t * restrict dest, unsigned * codigos, u
             for(int k = 0; k < dest_idx; k++) {
                 if(dest[k].codigo != b->receita.ing[j].codigo) continue;
 
-                dest[k].quantidade += b->receita.ing[j].quantidade;
+                dest[k].quantidade += b->receita.ing[j].quantidade * rec_quantidade[i];
                 goto next;
             }
 
             dest[dest_idx] = *ingrediente_checar(b->receita.ing[j].codigo);
-            dest[dest_idx++].quantidade = b->receita.ing[i].quantidade;
+            dest[dest_idx++].quantidade = b->receita.ing[j].quantidade * rec_quantidade[i];
             
 
 
