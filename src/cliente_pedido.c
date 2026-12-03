@@ -304,11 +304,7 @@ void remover_cliente(struct cliente *c, int *A)
 
 
             }
-        }
-
-<<<<<<< HEAD
-        if(n==0)
-        {
+		}
 
             printf("digite o código do cliente: ");
             scanf("%f", &retorno);
