@@ -83,7 +83,10 @@ void adicionar_cliente(struct cliente *c, struct pedido *p)
             }
 
             getchar();
-            
+	
+            printf("digite o nome do cliente: ");
+            fgets(c[k].nome, sizeof(c[k].nome), stdin);
+	
             printf("digite o endereço do cliente: ");
             fgets(c[k].endereço, sizeof(c[k].endereço), stdin);
             
@@ -95,7 +98,7 @@ void adicionar_cliente(struct cliente *c, struct pedido *p)
             {
                 printf("o valor digitado não é inteiro ou é negativo, tente novamente\n");
                 
-                printf("digite o código do pedido: ");
+                printf("digite o telefone do cliente: ");
                 scanf("%f", &retorno2);
                 c[k].telefone=retorno2;
             }
