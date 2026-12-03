@@ -50,12 +50,16 @@ void parse(char* csvText, void (*cb)(char) ) {
 }
 
 char * clienteParaCsv(struct cliente c, char * string) {
-	fprintf("%d, %s, %s, %d", c.codigo, c.nome, c.endereco, c.telefone);
+	char * clienteCsv;
+	sprintf(clienteCsv, "%d, %s, %s, %d", c.codigo, c.nome, c.endereço, c.telefone);
+	return clienteCsv;
 
 }
 char * pedidoParaCsv(struct pedido p, char * string) {
-	char * clienteCsv = clienteParaCsv(p.cliente);
-	fprintf("%s, %s, %d, %d, %s, %f, %s", p.codigo, clienteCsv, p.quantidade, p.quantidade, p.receita, p.data, p.valor, p.status);
+	char * pedidoCsv;
+	char * clienteCsv = clienteParaCsv(p.c);
+	sprintf(pedidoCsv, "%s, %s, %d, %d, %s, %f, %s", p.codigo, clienteCsv, p.quantidade, p.quantidade, p.receita, p.data, p.valor, p.status);
+	return pedidoCsv;
 }
 
 void abrir(formato f, const char * caminhoArquivo, fnIO operacaoIO, void * dados) {
