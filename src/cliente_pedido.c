@@ -377,7 +377,6 @@ void remover_cliente(struct cliente *c, int *A)
             k=k+1;
         }
 
-<<<<<<< HEAD
         printf("digite a quantidade de receitas solicitadas: ");
         scanf("%d", &quant_r);
         
@@ -459,10 +458,6 @@ void remover_cliente(struct cliente *c, int *A)
         
         }
 
-=======
->>>>>>> refs/remotes/origin/main
-=======
->>>>>>> refs/remotes/origin/main
         printf("digite o status do pedido");
         fgets(p[d].status, sizeof(p[d].status), stdin);
 
