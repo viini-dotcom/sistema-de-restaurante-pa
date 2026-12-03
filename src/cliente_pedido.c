@@ -437,15 +437,16 @@ void remover_cliente(struct cliente *c, int *A)
         }
     }
 
-    void ordenar_cliente_por_codigo(struct cliente *c, struct cliente *C)
+    void ordenar_cliente_por_codigo(struct cliente *c)
     {
+		struct cliente C;
         for(int i=0; i<k-1; i++)
         {
             for(int j=0; j<k-i-1; j++)
             {
                 if(c[j].codigo>c[j+1].codigo)
                 {
-                    *C=c[j];
+                    C=c[j];
                     c[j]=c[j+1];
                     c[j+1]=*C;
                 }
@@ -454,15 +455,17 @@ void remover_cliente(struct cliente *c, int *A)
 
     }
 
-    void ordenar_pedido_por_codigo(struct pedido *p, struct pedido *P)
+    void ordenar_pedido_por_codigo(struct pedido *p)
     {
+		struct pedido P;
+		
         for(int i=0; i<d-1; i++)
         {
             for(int j=0; j<d-i-1; j++)
             {
                 if(p[j].codigo>p[j+1].codigo)
                 {
-                    *P=p[j];
+                    P=p[j];
                     p[j]=p[j+1];
                     p[j+1]=*P;
                 }
@@ -471,15 +474,17 @@ void remover_cliente(struct cliente *c, int *A)
 
     }
 
-    void ordenar_cliente_por_nome(struct cliente *c, struct cliente *C)
+    void ordenar_cliente_por_nome(struct cliente *)
     {
+		struct cliente C;
+		
         for(int i=0; i<k-1; i++)
         {
             for(int j=0; j<k-i-1; j++)
             {
                 if(strcmp(c[j].nome, c[j+1].nome)>0)
                 {
-                    *C=c[j];
+                    C=c[j];
                     c[j]=c[j+1];
                     c[j+1]=*C;
                 }
@@ -488,15 +493,17 @@ void remover_cliente(struct cliente *c, int *A)
 
     }
 
-    void ordenar_pedido_por_preço(struct pedido *p, struct pedido *P)
+    void ordenar_pedido_por_preço(struct pedido *p)
     {
+		struct pedido P;
+		
         for(int i=0; i<d-1; i++)
         {
             for(int j=0; j<d-i-1; j++)
             {
                 if(p[j].valor>p[j+1].valor)
                 {
-                    *P=p[j];
+                    P=p[j];
                     p[j]=p[j+1];
                     p[j+1]=*P;
                 }
