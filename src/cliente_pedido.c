@@ -5,8 +5,6 @@
 
 int d=0, k=0;
 
-
-
 struct cliente
     {
         int codigo;
