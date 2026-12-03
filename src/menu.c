@@ -4,6 +4,7 @@
 #include "estoque.h"
 #include "receita.h"
 #include "cliente_pedido.h"
+#include "serializacao.h"
 
 #define MAX_RECEITAS 512
 #define MAX_INGREDIENTES 512
@@ -137,6 +138,10 @@ int main() {
         printf("11. Consultar pedidos\n");
         printf("12. Atualizar ou cancelar pedido\n");
         printf("13. Gerar relatorio\n");
+        printf("14. Salvar pedidos em arquivo. (formato .bin)");
+        printf("15. Salvar pedidos em arquivo. (formato .csv)");
+        printf("16. Salvar clientes em arquivo. (formato .bin)");
+        printf("17. Salvar clientes em arquivo. (formato .csv)");
         printf("0. Sair\n");
         printf("Escolha uma opcao: ");
         
@@ -395,6 +400,20 @@ int main() {
                 break;
             }
 
+            case 14:
+                salvarClientes(BIN, lista_clientes);
+                break;
+            case 15:
+                salvarClientes(CSV, lista_clientes);
+                break;
+            case 16:
+                salvarPedidos(BIN, lista_pedidos)
+                break;
+            case 17:
+                salvarPedidos(CSV, lista_pedidos)
+                break;                                
+
+
             case 0:
                 printf("\nSaindo do programa...\n");
                 break;
@@ -403,6 +422,7 @@ int main() {
                 printf("\nOpcao invalida! Tente novamente.\n");
                 break;
         }
+
 
     } while (opcao != 0);
 
