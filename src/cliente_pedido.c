@@ -132,7 +132,7 @@ void remover_cliente(struct cliente *c, int *A)
 
     void adicionar_pedido(struct pedido *p, struct cliente *c, receita_t *R, int *e)
     {
-        struct pedido *aux, *aux2;
+        struct pedido *aux
         int n=0, m=1, l=0, quant_r;
         float retorno;
 
