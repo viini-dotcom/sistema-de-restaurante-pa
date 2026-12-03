@@ -39,7 +39,7 @@ void adicionar_cliente(struct cliente *c, struct pedido *p)
                 c=aux2;
             }
                 
-            if("aux2==NULL")
+            if(aux2==NULL)
             {
                 printf("ERRO: ESTOURO DE MEMÓRIA");
                 system("pause");
