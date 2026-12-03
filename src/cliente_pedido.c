@@ -55,13 +55,13 @@ void adicionar_cliente(struct cliente *c, struct pedido *p)
                 
                 if(c[k].codigo==c[i].codigo)
                 {
-                    l=1;
+                    sucess=1;
 
                     break;
                 }
             }
 
-            while(c[k].codigo-retorno2!=0 || c[k].codigo<0 || l==1)
+            while(c[k].codigo-retorno2!=0 || c[k].codigo<0 || sucess==1)
             {
                 printf("o valor digitado não é inteiro ou é negativo ou o código está repetido, tente novamente\n");
                 
@@ -448,7 +448,7 @@ void remover_cliente(struct cliente *c, int *A)
                 {
                     C=c[j];
                     c[j]=c[j+1];
-                    c[j+1]=*C;
+                    c[j+1]=C;
                 }
             }
         }
@@ -467,14 +467,14 @@ void remover_cliente(struct cliente *c, int *A)
                 {
                     P=p[j];
                     p[j]=p[j+1];
-                    p[j+1]=*P;
+                    p[j+1]=P;
                 }
             }
         }
 
     }
 
-    void ordenar_cliente_por_nome(struct cliente *)
+    void ordenar_cliente_por_nome(struct cliente *c)
     {
 		struct cliente C;
 		
@@ -486,7 +486,7 @@ void remover_cliente(struct cliente *c, int *A)
                 {
                     C=c[j];
                     c[j]=c[j+1];
-                    c[j+1]=*C;
+                    c[j+1]=C;
                 }
             }
         }
@@ -505,7 +505,7 @@ void remover_cliente(struct cliente *c, int *A)
                 {
                     P=p[j];
                     p[j]=p[j+1];
-                    p[j+1]=*P;
+                    p[j+1]=P;
                 }
             }
         }
