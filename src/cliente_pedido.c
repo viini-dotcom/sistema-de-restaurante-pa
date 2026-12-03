@@ -136,12 +136,13 @@ void remover_cliente(struct cliente *c, int *A)
         float retorno;
 
         aux=(struct pedido *) realloc(p, (d+1)*sizeof(struct pedido));
+        
         if(aux!=NULL)
         {
             p=aux;
         }
 
-        if("aux!=NULL")
+        if(aux==NULL)
         {
             printf("ERRO: ESTOURO DE MEMÓRIA");
             system("pause");
@@ -292,91 +293,19 @@ void remover_cliente(struct cliente *c, int *A)
 
         for(int i=0; i<d; i++)
         {
-            if(strcmp(p[d].c.nome, p[i].c.nome)==0)
+            if(strcmp(p[d].c.nome, C[i].nome)==0)
             {
-                n=1;
 
-                p[d].c.codigo=p[d].c.codigo;
+                p[d].c.codigo=c[i]codigo;
 
-                p[d].c.telefone=p[d].c.telefone;
+                p[d].c.telefone=c[i].telefone;
 
-                strcpy(p[d].c.endereço, p[i].c.endereço);
+                strcpy(p[d].c.endereço, c[i].endereço);
 
 
             }
 		}
-
-            printf("digite o código do cliente: ");
-            scanf("%f", &retorno);
-            p[d].c.codigo=retorno;
-
-            for(int i=0; i<d; i++)
-            {
-                l=0;
                 
-                if(p[d].c.codigo==p[i].c.codigo)
-                {
-                    l=1;
-
-                    break;
-                }
-            }
-
-            while(p[d].c.codigo-retorno!=0 || p[d].c.codigo<0 || l==1)
-            {
-                printf("o valor digitado não é inteiro ou é negativo ou o código está repetido, tente novamente\n");
-                
-                printf("digite o código do pedido: ");
-                scanf("%f", &retorno);
-                p[d].c.codigo=retorno;
-
-                for(int i=0; i<d; i++)
-                {
-                    l=0;
-                    
-                    if(p[d].c.codigo==p[i].c.codigo)
-                    {
-                        l=1;
-
-                        break;
-                    }
-                }
-            }
-
-            getchar();
-            
-            printf("digite o endereço do cliente: ");
-            fgets(p[d].c.endereço, sizeof(p[d].c.endereço), stdin);
-            
-            printf("digite o telefone do cliente: ");
-            scanf("%d", &p[d].c.telefone);
-            getchar();
-
-            aux2=(struct cliente *) realloc(c, (k+1)*sizeof(struct cliente));
-                
-            if(aux2!=NULL)
-            {
-                c=aux2;
-
-                strcpy(c[k].nome, p[d].c.nome);
-
-                c[k].codigo=p[d].c.codigo;
-                    
-                c[k].telefone=p[d].c.telefone;
-                    
-                strcpy(c[k].endereço, p[d].c.endereço);
-
-            }
-                
-            if("aux2==NULL")
-            {
-                printf("ERRO: ESTOURO DE MEMÓRIA");
-                system("pause");
-            }
-
-            k=k+1;
-        }
-
         printf("digite a quantidade de receitas solicitadas: ");
         scanf("%d", &quant_r);
         
