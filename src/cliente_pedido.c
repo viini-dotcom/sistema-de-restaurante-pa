@@ -296,7 +296,7 @@ void remover_cliente(struct cliente *c, int *A)
             if(strcmp(p[d].c.nome, c[i].nome)==0)
             {
 
-                p[d].c.codigo=c[i]codigo;
+                p[d].c.codigo=c[i].codigo;
 
                 p[d].c.telefone=c[i].telefone;
 
