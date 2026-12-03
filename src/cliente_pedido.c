@@ -5,6 +5,8 @@
 
 int d=0, k=0;
 
+
+
 struct cliente
     {
         int codigo;
@@ -23,6 +25,85 @@ struct cliente
         float valor;
         char status[13];
     };
+
+void adicionar_cliente(struct cliente *c, struct pedido *p)
+{
+	float retorno2;
+	struct cliente *aux2;
+	int sucess;
+
+	aux2=(struct cliente *) realloc(c, (k+1)*sizeof(struct cliente));
+                
+            if(aux2!=NULL)
+            {
+                c=aux2;
+            }
+                
+            if(aux2==NULL)
+            {
+                printf("ERRO: ESTOURO DE MEMÓRIA");
+                system("pause");
+            }
+
+        printf("digite o código do cliente: ");
+            scanf("%f", &retorno2);
+            c[k].codigo=retorno2;
+
+            for(int i=0; i<k; i++)
+            {
+                sucess=0;
+                
+                if(c[k].codigo==c[i].codigo)
+                {
+                    sucess=1;
+
+                    break;
+                }
+            }
+
+            while(c[k].codigo-retorno2!=0 || c[k].codigo<0 || sucess==1)
+            {
+                printf("o valor digitado não é inteiro ou é negativo ou o código está repetido, tente novamente\n");
+                
+                printf("digite o código do pedido: ");
+                scanf("%f", &retorno2);
+                c[k].codigo=retorno2;
+
+                for(int i=0; i<k; i++)
+                {
+                    sucess=0;
+                    
+                    if(c[k].codigo==c[i].codigo)
+                    {
+                        sucess=1;
+
+                        break;
+                    }
+                }
+            }
+
+            getchar();
+            
+            printf("digite o endereço do cliente: ");
+            fgets(c[k].endereço, sizeof(c[k].endereço), stdin);
+            
+            printf("digite o telefone do cliente: ");
+            scanf("%f", &retorno2);
+            c[k].telefone=retorno2;
+
+            while(c[k].telefone-retorno2!=0 || c[k].telefone<0)
+            {
+                printf("o valor digitado não é inteiro ou é negativo, tente novamente\n");
+                
+                printf("digite o código do pedido: ");
+                scanf("%f", &retorno2);
+                c[k].telefone=retorno2;
+            }
+
+getchar();
+
+            k=k+1;
+}
 
 void remover_cliente(struct cliente *c, int *A)
     {
@@ -50,7 +131,7 @@ void remover_cliente(struct cliente *c, int *A)
 
     void adicionar_pedido(struct pedido *p, struct cliente *c, receita_t *R, int *e)
     {
-        struct pedido *aux, *aux2;
+        struct pedido *aux;
         int n=0, m=1, l=0, quant_r;
         float retorno;
 
@@ -128,15 +209,11 @@ void remover_cliente(struct cliente *c, int *A)
 
         }
 
-        receitas_ingrediente_contar(p[d].receita[a], p[d].quantidade[a]);
-
-
-
             getchar();
 
             for(int j=0; j<*e; j++)
             {
-                if(p[d].receita[i]==R[j].codigo)
+                if(p[d].receita[a]==R[j].codigo)
                 {
                     p[d].valor=p[d].valor+(p[d].quantidade[a] * R[j].preco);
 
@@ -144,15 +221,20 @@ void remover_cliente(struct cliente *c, int *A)
                 }
             }
 
-            receitas_ingrediente_contar(lista, codigos, quantidade, quant_r);
+            ingrediente_t lista[512];
 
-            if(!=ingrediente_checar_quantidade(lista[i].codigo, lista[i].quantidade))
+            int b=receitas_ingrediente_contar(lista, p[d].receita, p[d].quantidade, quant_r);
+
+            for(int i=0; i<b; i++)
+            {
+                if(0!=ingrediente_checar_quantidade(lista[i].codigo, lista[i].quantidade))
             {
                 printf("ingrediente insuficiente");
 
-                (struct pedido *) realloc(p, (d)*sizeof(struct pedido));
+                p=(struct pedido *) realloc(p, (d)*sizeof(struct pedido));
 
                 return;
+            }
             }
 
             a=a+1;
@@ -224,6 +306,7 @@ void remover_cliente(struct cliente *c, int *A)
             }
         }
 
+<<<<<<< HEAD
         if(n==0)
         {
 
@@ -382,6 +465,8 @@ void remover_cliente(struct cliente *c, int *A)
 
 =======
 >>>>>>> refs/remotes/origin/main
+=======
+>>>>>>> refs/remotes/origin/main
         printf("digite o status do pedido");
         fgets(p[d].status, sizeof(p[d].status), stdin);
 
@@ -512,68 +597,75 @@ void remover_cliente(struct cliente *c, int *A)
         }
     }
 
-    void ordenar_cliente_por_codigo(struct cliente *c, struct cliente *C)
+    void ordenar_cliente_por_codigo(struct cliente *c)
     {
+		struct cliente C;
         for(int i=0; i<k-1; i++)
         {
             for(int j=0; j<k-i-1; j++)
             {
                 if(c[j].codigo>c[j+1].codigo)
                 {
-                    *C=c[j];
+                    C=c[j];
                     c[j]=c[j+1];
-                    c[j+1]=*C;
+                    c[j+1]=C;
                 }
             }
         }
 
     }
 
-    void ordenar_pedido_por_codigo(struct pedido *p, struct pedido *P)
+    void ordenar_pedido_por_codigo(struct pedido *p)
     {
+		struct pedido P;
+		
         for(int i=0; i<d-1; i++)
         {
             for(int j=0; j<d-i-1; j++)
             {
                 if(p[j].codigo>p[j+1].codigo)
                 {
-                    *P=p[j];
+                    P=p[j];
                     p[j]=p[j+1];
-                    p[j+1]=*P;
+                    p[j+1]=P;
                 }
             }
         }
 
     }
 
-    void ordenar_cliente_por_nome(struct cliente *c, struct cliente *C)
+    void ordenar_cliente_por_nome(struct cliente *c)
     {
+		struct cliente C;
+		
         for(int i=0; i<k-1; i++)
         {
             for(int j=0; j<k-i-1; j++)
             {
                 if(strcmp(c[j].nome, c[j+1].nome)>0)
                 {
-                    *C=c[j];
+                    C=c[j];
                     c[j]=c[j+1];
-                    c[j+1]=*C;
+                    c[j+1]=C;
                 }
             }
         }
 
     }
 
-    void ordenar_pedido_por_preço(struct pedido *p, struct pedido *P)
+    void ordenar_pedido_por_preço(struct pedido *p)
     {
+		struct pedido P;
+		
         for(int i=0; i<d-1; i++)
         {
             for(int j=0; j<d-i-1; j++)
             {
                 if(p[j].valor>p[j+1].valor)
                 {
-                    *P=p[j];
+                    P=p[j];
                     p[j]=p[j+1];
-                    p[j+1]=*P;
+                    p[j+1]=P;
                 }
             }
         }
