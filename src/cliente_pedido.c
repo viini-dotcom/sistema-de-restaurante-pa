@@ -293,7 +293,7 @@ void remover_cliente(struct cliente *c, int *A)
 
         for(int i=0; i<d; i++)
         {
-            if(strcmp(p[d].c.nome, C[i].nome)==0)
+            if(strcmp(p[d].c.nome, c[i].nome)==0)
             {
 
                 p[d].c.codigo=c[i]codigo;
